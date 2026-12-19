@@ -1,4 +1,4 @@
-:root{--bg:#111112;--panel:#1c1b20;--fg:#f4f1f5;--muted:#aaa6af;--line:#37343c;--purple:#ad58e8}
+:root{--bg:#1b1920;--panel:#24212b;--fg:#f4f1f5;--muted:#aaa6af;--line:#37343c;--purple:#AD58E8}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
@@ -6,8 +6,9 @@ a{color:inherit}
 .header{height:86px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff0c;position:relative;z-index:5}
 .brand{font-weight:700;letter-spacing:.15em;font-size:16px;color:white;text-decoration:none}
 .header nav{display:flex;gap:38px}
-.header nav a,footer a{color:#c5c0c9;text-decoration:none;font-size:14px}
-.header nav a:hover{color:white}
+.header nav a,footer a{color:#c5c0c9;text-decoration:none;font-size:14px;transition:color .25s ease,text-shadow .25s ease}
+.header nav a:hover,.header nav a:focus-visible{color:var(--purple);text-shadow:0 0 12px #AD58E866;outline:none}
+.header nav a:active{color:var(--purple)}
 .menu{display:none;background:none;color:white;border:0;font-size:24px;cursor:pointer}
 .hero{padding:65px 6% 45px;min-height:400px;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden}
 .eyebrow{font-size:10px;letter-spacing:.28em;color:#aaa3b0;margin:0 0 20px}
@@ -15,8 +16,9 @@ a{color:inherit}
 .hero h1 span,.contact h2 span,footer b span{color:var(--purple)}
 .intro{color:#c5c0c9;line-height:1.7;margin:27px 0;font-size:15px}
 .link{display:inline-block;color:white;text-decoration:none;border-bottom:1px solid #777;padding-bottom:10px;font-size:13px}
-.hero-art{height:300px;display:grid;place-items:center;overflow:hidden}
-.hero-art img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 32px #9b45d522)}
+.hero-art{height:330px;display:grid;place-items:center;overflow:hidden;position:relative;background:var(--bg)}
+.spiral-video{display:block;width:100%;height:100%;object-fit:cover;object-position:center;filter:saturate(1.04);opacity:.96}
+.hero-art::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--bg) 0%,transparent 24%,transparent 82%,var(--bg) 100%);}
 .section{padding:45px 6% 65px;border-top:1px solid #ffffff0b}
 .heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:25px}
 .heading .eyebrow{margin-bottom:10px}
@@ -26,8 +28,10 @@ a{color:inherit}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
 .card{position:relative;aspect-ratio:1.12;background:var(--panel);border:1px solid #ffffff0b;padding:0;overflow:hidden;cursor:pointer;text-align:left;color:white;display:block;width:100%}
 .card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s,opacity .3s}
-.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:22px;background:linear-gradient(transparent,#000d);opacity:0;transition:opacity .25s}
-.card:hover img{transform:scale(1.04);opacity:.45}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:end;padding:22px;background:linear-gradient(transparent,#000d),linear-gradient(135deg,#AD58E822,transparent 60%);opacity:0;transition:opacity .25s}
+.card:hover img{transform:scale(1.055);opacity:.48}
+.card:hover{border-color:#AD58E877;box-shadow:0 0 22px #AD58E822}
+.card:focus-visible{outline:2px solid var(--purple);outline-offset:4px}
 .card:hover .overlay,.card:focus-visible .overlay{opacity:1}
 .overlay small{color:#d3a1f1;font-size:9px;letter-spacing:.14em}
 .overlay strong{font-size:20px;margin:7px 0}
@@ -71,7 +75,7 @@ dialog#modal::backdrop{background:rgba(0,0,0,.84);backdrop-filter:blur(7px)}
  .header{height:70px}.menu{display:block}
  .header nav{display:none;position:absolute;top:70px;left:0;right:0;background:#19181c;padding:22px 6%;flex-direction:column;z-index:5}
  .header nav.open{display:flex}
- .hero{grid-template-columns:1fr;padding-top:38px}.hero-art{height:190px;grid-row:1}
+ .hero{grid-template-columns:1fr;padding-top:38px}.hero-art{height:190px;grid-row:1}.hero-art::after{background:linear-gradient(90deg,var(--bg),transparent 18%,transparent 82%,var(--bg))}
  .hero h1{font-size:76px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
  .overlay{opacity:1;padding:12px}.overlay strong{font-size:14px}.overlay span{display:none}
  .section{padding-left:6%;padding-right:6%}footer{padding-left:6%;padding-right:6%}
