@@ -1,0 +1,12 @@
+const projects=[
+{title:'Projeto editorial',category:'Design editorial',year:'2026',description:'Composição editorial com pesquisa visual, hierarquia tipográfica e direção de arte.',image:'assets/projects/projeto-01.svg'},
+{title:'Campanha visual',category:'Arte digital',year:'2026',description:'Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.',image:'assets/projects/projeto-02.svg'},
+{title:'Flyer digital',category:'Flyer',year:'2026',description:'Criação de flyer com foco em impacto visual, composição e comunicação.',image:'assets/projects/projeto-03.svg'},
+{title:'Social media',category:'Redes sociais',year:'2026',description:'Sistema de peças para comunicação digital e presença nas redes.',image:'assets/projects/projeto-04.svg'},
+{title:'Projeto autoral',category:'Experimentação',year:'2026',description:'Estudo autoral de imagem, cor e composição visual.',image:'assets/projects/projeto-05.svg'},
+{title:'Composição artística',category:'Arte digital',year:'2026',description:'Composição visual com atmosfera e tratamento artístico.',image:'assets/projects/projeto-06.svg'}];
+const grid=document.querySelector('#projects'),modal=document.querySelector('#modal'),content=document.querySelector('#modal-content');
+projects.forEach(p=>{const b=document.createElement('button');b.className='card';b.innerHTML=`<img src="${p.image}" alt="${p.title}" loading="lazy"><span class="overlay"><small>${p.category} · ${p.year}</small><strong>${p.title}</strong><span>${p.description}</span></span>`;b.addEventListener('click',()=>{content.innerHTML=`<div class="modal-body"><img src="${p.image}" alt="${p.title}"><small>${p.category} · ${p.year}</small><h2>${p.title}</h2><p>${p.description}</p><p>Esta área receberá a apresentação completa, imagens complementares e detalhes do processo criativo.</p></div>`;modal.showModal()});grid.appendChild(b)});
+document.querySelector('.close').addEventListener('click',()=>modal.close());modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+document.querySelector('.menu').addEventListener('click',()=>document.querySelector('.header nav').classList.toggle('open'));
+document.querySelectorAll('.header nav a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.header nav').classList.remove('open')));
