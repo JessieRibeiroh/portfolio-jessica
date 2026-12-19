@@ -1,0 +1,11 @@
+ATUALIZAÇÃO DO VÍDEO DA ESPIRAL
+
+IMPORTANTE: este ZIP está organizado com os arquivos diretamente na raiz.
+No GitHub, abra o repositório e envie os ARQUIVOS DESTA PASTA (não a pasta inteira).
+Os arquivos index.html, style.css e script.js devem ficar no mesmo nível, na raiz do repositório.
+O vídeo precisa ficar também na raiz, com o nome exato: spiral-motion.mp4.
+
+O index.html já aponta para spiral-motion.mp4?v=3 e não usa PNG/SVG como espiral do cabeçalho.
+O vídeo está em MP4 H.264, mudo, autoplay, loop e playsinline.
+Não apague os arquivos de imagens reais de projetos que não estiverem neste pacote.
+Depois do Commit changes, aguarde o GitHub Pages publicar e faça recarga forçada: Ctrl+F5.
