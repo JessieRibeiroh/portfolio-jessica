@@ -1,41 +1,9 @@
 // Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
 const projects = [
-  {
-    title:"CATS WILD",
-    category:"Design editorial",
-    year:"2026",
-    description:"Projeto editorial de revista de skate, com direção de arte, fotografia, colagem e diagramação.",
-    tools:"InDesign, Photoshop",
-    image:"WILS%202.jpg",
-    gallery:["WILS%202.jpg","WILS%2022.jpg","WILS%2023.jpg","WILS%2024.jpg","WILS%2025.jpg","WILS%2026.jpg","WILS%2027.jpg"]
-  },
-  {
-    title:"Projeto editorial",
-    category:"Design editorial",
-    year:"2026",
-    description:"Projeto visual em formato vertical 1080 × 1350.",
-    tools:"Photoshop, InDesign",
-    image:"WILS%2022.jpg",
-    gallery:["WILS%2022.jpg","WILS%202.jpg","WILS%2027.jpg"]
-  },
-  {
-    title:"Vans — Classic Shoes",
-    category:"Campanha conceitual",
-    year:"2026",
-    description:"Peça editorial em colagem, com referências à cultura skate.",
-    tools:"Photoshop",
-    image:"WILS%2024.jpg",
-    gallery:["WILS%2024.jpg","WILS%2025.jpg"]
-  },
-  {
-    title:"Fotografia de skate",
-    category:"Fotografia editorial",
-    year:"2026",
-    description:"Ensaio visual em preto e branco com estética skate.",
-    tools:"Direção de arte, fotografia",
-    image:"WILS%2025.jpg",
-    gallery:["WILS%2025.jpg","WILS%2026.jpg"]
-  },
+  {title:"Projeto editorial",category:"Design editorial",year:"2026",description:"Composição editorial com pesquisa visual, hierarquia tipográfica e direção de arte.",tools:"Photoshop, Illustrator",image:"projeto-01.svg",gallery:["projeto-01.svg"]},
+  {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
+  {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
+  {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
   {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]}
 ];
