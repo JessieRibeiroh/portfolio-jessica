@@ -6,8 +6,8 @@ const projects = [
     year:"2026",
     description:"Projeto editorial de revista de skate, com direção de arte, fotografia, colagem e diagramação.",
     tools:"InDesign, Photoshop",
-    image:"WILS 2.jpg",
-    gallery:["WILS 2.jpg","WILS 22.jpg","WILS 23.jpg","WILS 24.jpg","WILS 25.jpg","WILS 26.jpg","WILS 27.jpg"]
+    image:"WILS%202.jpg",
+    gallery:["WILS%202.jpg","WILS%2022.jpg","WILS%2023.jpg","WILS%2024.jpg","WILS%2025.jpg","WILS%2026.jpg","WILS%2027.jpg"]
   },
   {
     title:"Projeto editorial",
@@ -15,8 +15,8 @@ const projects = [
     year:"2026",
     description:"Projeto visual em formato vertical 1080 × 1350.",
     tools:"Photoshop, InDesign",
-    image:"WILS 22.jpg",
-    gallery:["WILS 22.jpg","WILS 2.jpg","WILS 27.jpg"]
+    image:"WILS%2022.jpg",
+    gallery:["WILS%2022.jpg","WILS%202.jpg","WILS%2027.jpg"]
   },
   {
     title:"Vans — Classic Shoes",
@@ -24,8 +24,8 @@ const projects = [
     year:"2026",
     description:"Peça editorial em colagem, com referências à cultura skate.",
     tools:"Photoshop",
-    image:"WILS 24.jpg",
-    gallery:["WILS 24.jpg","WILS 25.jpg"]
+    image:"WILS%2024.jpg",
+    gallery:["WILS%2024.jpg","WILS%2025.jpg"]
   },
   {
     title:"Fotografia de skate",
@@ -33,8 +33,8 @@ const projects = [
     year:"2026",
     description:"Ensaio visual em preto e branco com estética skate.",
     tools:"Direção de arte, fotografia",
-    image:"WILS 25.jpg",
-    gallery:["WILS 25.jpg","WILS 26.jpg"]
+    image:"WILS%2025.jpg",
+    gallery:["WILS%2025.jpg","WILS%2026.jpg"]
   },
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
   {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]}
