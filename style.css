@@ -198,3 +198,10 @@ dialog#modal.fullscreen-project .pdf-project-view iframe{
   border:0;
   background:#111113;
 }
+
+/* Editorial CATS WILD: navegação sequencial por setas, mantendo o modal padrão. */
+dialog#modal.arrows-only .thumb-strip,
+dialog#modal.arrows-only .gallery-counter,
+dialog#modal.arrows-only .gallery-dots{display:none !important}
+dialog#modal.arrows-only .main-image-wrap{aspect-ratio:4/5;max-height:78vh}
+dialog#modal.arrows-only .main-project-image{width:100%;height:100%;object-fit:contain}
