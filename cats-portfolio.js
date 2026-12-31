@@ -146,7 +146,7 @@ function renderCatsWild() {
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/05-volcom-eyewear.webp" alt="Flat 05 — Volcom Eyewear" loading="lazy"><figcaption>05 · Volcom Eyewear</figcaption></figure>
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/06-amanda-vieira-wallride.webp" alt="Flat 06 — Amanda Vieira Wallride" loading="lazy"><figcaption>06 · Amanda Vieira — Wallride</figcaption></figure>
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/07-hip-hop-rafaela-lizardo.webp" alt="Flat 07 — Hip Hop e Rafaela Lizardo" loading="lazy"><figcaption>07 · Hip Hop — Rafaela Lizardo</figcaption></figure>
-            <figure><img src="/portfolio-jessica/assets/cats-wild/flat/08-cats-wild-abertura.webp" alt="Flat 08 — Abertura Cats Wild" loading="lazy"><figcaption>A1 · Capa e contracapa</figcaption></figure>
+            <figure><img src="/portfolio-jessica/assets/cats-wild/flat/08-cats-wild-abertura.jpg" alt="Flat A1 — Capa e contracapa" loading="lazy"><figcaption>A1 · Capa e contracapa</figcaption></figure>
           </div>
         </section>
         <section id="cats-digital" class="cats-case-section"><div class="cats-section-heading"><div><h2>03 / EXTENSÃO DIGITAL — ADAPTAÇÃO PARA INSTAGRAM</h2><p>Desdobramentos da identidade editorial para o ambiente digital.</p></div></div>
