@@ -1,25 +1,13 @@
 // Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
 const projects = [
   {
-    title:"EDITORIAL",
-    displayTitle:"CATS WILD",
-    arrowsOnly:true,
-    category:"Design editorial · Revista de skate",
+    title:"Editorial",
+    category:"Design editorial",
     year:"2026",
-    description:"Projeto editorial autoral de skate, com direção de arte, fotografia, colagem e linguagem visual underground. Navegue pelas nove páginas na ordem da publicação.",
+    description:"Projeto editorial em desenvolvimento.",
     tools:"InDesign, Photoshop",
-    image:"cats-wild-01.webp",
-    gallery:[
-      "cats-wild-01.webp",
-      "cats-wild-02.webp",
-      "cats-wild-03.webp",
-      "cats-wild-04.webp",
-      "cats-wild-05.webp",
-      "cats-wild-06.webp",
-      "cats-wild-07.webp",
-      "cats-wild-08.webp",
-      "cats-wild-09.webp"
-    ],
+    image:"projeto-01.svg",
+    gallery:["projeto-01.svg"],
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
