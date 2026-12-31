@@ -428,3 +428,10 @@ body.cats-active .cats-flat-grid figure>img:hover{
   .cats-image-lightbox>img{max-width:96vw;max-height:88vh}
   .cats-lightbox-close{top:10px;right:10px}
 }
+
+/* Cats Wild — header alinhado à identidade original do portfólio */
+body.cats-active>.header nav a{color:#c5c0c9!important;transition:color .25s ease,text-shadow .25s ease}
+body.cats-active>.header nav a:hover,
+body.cats-active>.header nav a:focus-visible{color:#AD58E8!important;text-shadow:0 0 12px #AD58E866!important}
+body.cats-active>.header .brand{display:flex;align-items:center}
+body.cats-active>.header .cats-brand-logo{display:block;width:clamp(112px,12vw,164px);height:auto;max-height:42px;object-fit:contain}
