@@ -441,3 +441,21 @@ body.cats-active header.header nav a,
 body.cats-active header.header nav a:visited{color:#c5c0c9!important;text-shadow:none!important}
 body.cats-active header.header nav a:hover,
 body.cats-active header.header nav a:focus-visible{color:#AD58E8!important;text-shadow:0 0 12px #AD58E866!important}
+
+/* Correção definitiva: barra superior Cats Wild no mesmo cinza-escuro do portfólio */
+body.cats-active>header.header,
+body:has(#cats-page)>header.header{
+  background:#1b1920!important;
+  color:#f4f1f5!important;
+  border-bottom:1px solid #37343c!important;
+}
+body.cats-active>header.header .brand,
+body:has(#cats-page)>header.header .brand{color:#f4f1f5!important}
+body.cats-active>header.header nav a,
+body:has(#cats-page)>header.header nav a{color:#c5c0c9!important}
+body.cats-active>header.header nav a:hover,
+body.cats-active>header.header nav a:focus-visible,
+body:has(#cats-page)>header.header nav a:hover,
+body:has(#cats-page)>header.header nav a:focus-visible{
+  color:#AD58E8!important;text-shadow:0 0 12px #AD58E866!important
+}
