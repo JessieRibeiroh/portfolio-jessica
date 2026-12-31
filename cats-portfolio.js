@@ -1,0 +1,173 @@
+// Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
+const projects = [
+  {
+    title:"Projeto Cats Wild",
+    category:"Revista independente · Design editorial",
+    year:"2026",
+    description:"Cats Wild Magazine — uma publicação autoral sobre skate, cultura urbana e expressão visual.",
+    tools:"InDesign, Photoshop",
+    image:"projeto-01.svg",
+    gallery:["projeto-01.svg"],
+    caseStudy:true,
+  },
+  {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
+  {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
+  {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
+  {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
+  {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]},
+];
+
+const grid = document.querySelector("#projects");
+const modal = document.querySelector("#modal");
+const content = document.querySelector("#modal-content");
+let activeProject = null;
+let activeImageIndex = 0;
+
+projects.forEach(project => {
+  const card = document.createElement("button");
+  card.className = "card";
+  card.type = "button";
+  card.innerHTML = `<img src="${project.image}" alt="${project.title}" loading="lazy">
+    <span class="overlay"><small>${project.category} · ${project.year}</small>
+    <strong>${project.title}</strong><span>${project.description}</span></span>`;
+  card.addEventListener("click", () => openProject(project));
+  grid.appendChild(card);
+});
+
+function openProject(project) {
+  activeProject = project;
+  activeImageIndex = 0;
+  if (project.caseStudy) { renderCatsWild(); return; }
+  modal.classList.toggle("fullscreen-project", Boolean(project.fullscreen));
+  modal.classList.toggle("arrows-only", Boolean(project.arrowsOnly));
+  renderProject();
+  modal.showModal();
+}
+
+function renderProject() {
+  if (activeProject.caseStudy) { renderCatsWild(); return; }
+
+  if (activeProject.pdf) {
+    content.innerHTML = `<div class="pdf-project-view">
+      <iframe src="${activeProject.pdf}#toolbar=1&navpanes=0&view=FitH"
+        title="${activeProject.title}" loading="eager"></iframe>
+    </div>`;
+    return;
+  }
+
+  const images = activeProject.gallery?.length ? activeProject.gallery : [activeProject.image];
+  const current = images[activeImageIndex];
+
+  content.innerHTML = `
+    <div class="project-view">
+      <div class="project-gallery">
+        <div class="main-image-wrap">
+          <img class="main-project-image" src="${current}" alt="${activeProject.displayTitle || activeProject.title} — imagem ${activeImageIndex + 1}">
+          ${images.length > 1 ? `
+            <button class="gallery-arrow prev" aria-label="Imagem anterior">‹</button>
+            <button class="gallery-arrow next" aria-label="Próxima imagem">›</button>
+            <span class="gallery-counter">${activeImageIndex + 1} / ${images.length}</span>
+            <div class="gallery-dots">${images.map((_,i)=>`<button class="gallery-dot ${i===activeImageIndex?'selected':''}" data-index="${i}" aria-label="Ir para imagem ${i+1}"></button>`).join("")}</div>
+          ` : ""}
+        </div>
+        ${images.length > 1 ? `<div class="thumb-strip">${images.map((src,i)=>`
+          <button class="thumb ${i===activeImageIndex?'selected':''}" data-index="${i}" aria-label="Ver imagem ${i+1}">
+            <img src="${src}" alt="Miniatura ${i+1}">
+          </button>`).join("")}</div>` : ""}
+      </div>
+      <aside class="project-info">
+        <small class="project-kicker">${activeProject.category} · ${activeProject.year}</small>
+        <h2>${activeProject.displayTitle || activeProject.title}</h2>
+        <p>${activeProject.description}</p>
+        <div class="project-meta">
+          <div><b>Categoria</b><span>${activeProject.category}</span></div>
+          <div><b>Ferramentas</b><span>${activeProject.tools || "A definir"}</span></div>
+          <div><b>Ano</b><span>${activeProject.year}</span></div>
+        </div>
+        <p class="project-note">Apresentação do projeto, aplicações e processo criativo.</p>
+      </aside>
+    </div>`;
+
+  content.querySelector(".prev")?.addEventListener("click", () => changeImage(-1));
+  content.querySelector(".next")?.addEventListener("click", () => changeImage(1));
+  content.querySelectorAll("[data-index]").forEach(button => {
+    button.addEventListener("click", () => {
+      activeImageIndex = Number(button.dataset.index);
+      renderProject();
+    });
+  });
+}
+
+function changeImage(direction) {
+  const images = activeProject.gallery?.length ? activeProject.gallery : [activeProject.image];
+  activeImageIndex = (activeImageIndex + direction + images.length) % images.length;
+  renderProject();
+}
+
+
+function renderCatsWild() {
+  document.body.classList.add("cats-active");
+  document.querySelector("#inicio").style.display = "none";
+  document.querySelector("footer").style.display = "none";
+  modal.close();
+  const header = document.querySelector(".header");
+  const brand = header.querySelector(".brand");
+  const nav = header.querySelector("nav");
+  if (!window.catsOriginalHeader) window.catsOriginalHeader = { brand: brand.textContent, href: brand.getAttribute("href"), nav: nav.innerHTML };
+  brand.textContent = "CATS WILD";
+  brand.setAttribute("href", "#cats-page");
+  nav.innerHTML = '<a href="#" id="catsHeaderBack">← Portfólio</a><a href="#cats-spreads">Revista</a><a href="#cats-flats">Artes</a><a href="#cats-digital">Digital</a>';
+  const pageRoot = document.createElement("main");
+  pageRoot.id = "cats-page";
+  document.body.appendChild(pageRoot);
+  pageRoot.innerHTML = `
+    <article class="cats-case">
+      <header class="cats-case-header">
+        <a class="cats-back" href="#" id="catsBack">← Voltar ao portfólio</a>
+        <span>JÉSSICA RIBEIRO — DESIGN & FOTOGRAFIA</span>
+        <nav><a href="#cats-cover">Projeto</a><a href="#cats-spreads">Revista</a><a href="#cats-digital">Digital</a></nav>
+      </header>
+      <main class="cats-case-main">
+        <p class="cats-kicker">PROJETOS / 01 · CATS WILD MAGAZINE — EDITORIAL & DIREÇÃO DE ARTE</p>
+        <h1>CATS WILD MAGAZINE — ISSUE 01</h1>
+        <p class="cats-subtitle">Direção de Arte, Design Editorial & Cultura Urbana</p>
+        <section id="cats-cover" class="cats-cover-art" aria-label="Apresentação da capa Cats Wild"><div class="cats-cover-lines"></div><div class="cats-cover-skater">CULTURA<br>URBANA<br><span>INDEPENDENTE</span></div><strong>CATS<br>WILD</strong><small>ISSUE 01 · SKATE / ART / CULTURE</small></section>
+        <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
+        <section id="cats-spreads" class="cats-case-section">
+          <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 07</span></div>
+          <div class="cats-book-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Página anterior">‹</button><div class="cats-open-book"><div class="cats-book-page cats-page-left"><span class="cats-page-label">CATS WILD · FEATURE</span><div class="cats-art-circle">CW</div><h3 id="catsLeftTitle">MANIFESTO<br>URBANO</h3><p>Skate, atitude e liberdade visual. Uma publicação independente que celebra quem transforma a rua em linguagem.</p><small>02 — 03</small></div><div class="cats-book-page cats-page-right"><div class="cats-photo-placeholder"><span>SKATE<br>IN<br>MOTION</span></div><h3 id="catsRightTitle">STREET<br>STORIES</h3><small>04 — 05</small></div></div><button class="cats-page-arrow" id="catsNext" aria-label="Próxima página">›</button></div>
+          <div class="cats-slider-controls"><span id="catsCounter">01 / 07</span><div id="catsThumbs" class="cats-thumbs"></div></div>
+        </section>
+        <section id="cats-flats" class="cats-case-section"><div class="cats-section-heading"><div><h2>02 / DIAGRAMAÇÃO & ARTES ORIGINAIS (FLAT)</h2><p>Composição, ritmo editorial e direção de arte das páginas.</p></div></div>
+          <div class="cats-flat-grid"><figure><div class="cats-flat cats-flat-one"><b>STREET<br>PORTRAITS</b><span>02 / 03</span></div><figcaption>Págs. 02–03 · Perfil e cultura skate</figcaption></figure><figure><div class="cats-flat cats-flat-two"><b>CLASSIC<br>SHOES</b><span>04 / 05</span></div><figcaption>Anúncio · Linguagem gráfica urbana</figcaption></figure><figure><div class="cats-flat cats-flat-three"><b>RIDE<br>YOUR<br>WAY</b><span>06 / 07</span></div><figcaption>Págs. 06–07 · Histórias de skatistas</figcaption></figure><figure><div class="cats-flat cats-flat-four"><b>WALL<br>RIDE</b><span>08 / 09</span></div><figcaption>Págs. 08–09 · Fotografia e movimento</figcaption></figure></div>
+        </section>
+        <section id="cats-digital" class="cats-case-section"><div class="cats-section-heading"><div><h2>03 / EXTENSÃO DIGITAL — ADAPTAÇÃO PARA INSTAGRAM</h2><p>Desdobramentos da identidade editorial para o ambiente digital.</p></div></div>
+          <div class="cats-phone-grid"><div class="cats-phone"><div class="cats-phone-screen cats-phone-a"><b>CATS<br>WILD</b><span>ISSUE 01</span></div><small>FEED · CAPA</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-b"><b>STREET<br>PORTRAITS</b></div><small>STORY · PERFIL</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-c"><b>SKATE<br>IS CULTURE</b></div><small>STORY · EDITORIAL</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-d"><b>CLASSIC<br>SHOES</b></div><small>FEED · CAMPANHA</small></div></div>
+        </section>
+      </main><footer class="cats-case-footer"><span>© JÉSSICA RIBEIRO · 2026</span><a href="#" id="catsFooterBack">← VOLTAR AO PORTFÓLIO</a></footer>
+    </article>`;
+  const back=()=>{
+    pageRoot.remove();
+    document.body.classList.remove("cats-active");
+    document.querySelector("#inicio").style.display = "";
+    document.querySelector("footer").style.display = "";
+    brand.textContent = window.catsOriginalHeader.brand;
+    brand.setAttribute("href", window.catsOriginalHeader.href);
+    nav.innerHTML = window.catsOriginalHeader.nav;
+    nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
+  };
+  pageRoot.querySelector("#catsBack").addEventListener("click",e=>{e.preventDefault();back();});
+  pageRoot.querySelector("#catsFooterBack").addEventListener("click",e=>{e.preventDefault();back();});
+  nav.querySelector("#catsHeaderBack").addEventListener("click",e=>{e.preventDefault();back();});
+  const names=[["MANIFESTO URBANO","STREET STORIES"],["SKATE PORTRAITS","CITY LINES"],["CLASSIC SHOES","THE CULTURE"],["RIDE YOUR WAY","WALL RIDE"],["BEYOND THE SPOT","URBAN VOICES"],["RAW ENERGY","NEW GENERATION"],["CATS WILD","THE END?"]];
+  let page=0;
+  const draw=()=>{pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 07";pageRoot.querySelector("#catsLeftTitle").innerHTML=names[page][0].replace(" ","<br>");pageRoot.querySelector("#catsRightTitle").innerHTML=names[page][1].replace(" ","<br>");pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));};
+  names.forEach((_,i)=>{const b=document.createElement("button");b.className="cats-thumb"+(i===0?" active":"");b.type="button";b.textContent=String(i+1).padStart(2,"0");b.setAttribute("aria-label","Ver conjunto "+(i+1));b.addEventListener("click",()=>{page=i;draw();});pageRoot.querySelector("#catsThumbs").appendChild(b);});
+  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+6)%7;draw();});
+  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%7;draw();});
+}
+
+document.querySelector(".close").addEventListener("click", () => modal.close());
+modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
+document.querySelector(".menu").addEventListener("click", () => document.querySelector(".header nav").classList.toggle("open"));
+document.querySelectorAll(".header nav a").forEach(link => link.addEventListener("click", () => document.querySelector(".header nav").classList.remove("open")));
