@@ -1,11 +1,12 @@
 // Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
 const projects = [
-  {title:"Projeto em destaque",category:"Design",year:"2026",description:"Peça selecionada do portfólio, apresentada em destaque na galeria de projetos.",tools:"Design digital",image:"Prancheta%201.png",gallery:["Prancheta%201.png"]},
+  {title:"Projeto editorial",category:"Design editorial",year:"2026",description:"Composição editorial com pesquisa visual, hierarquia tipográfica e direção de arte.",tools:"Photoshop, Illustrator",image:"projeto-01.svg",gallery:["projeto-01.svg"]},
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
-  {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]}
+  {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]},
+  {title:"Novo projeto",category:"Design",year:"2026",description:"Projeto visual adicionado ao portfólio.",tools:"Design digital",image:"Prancheta%201.png",gallery:["Prancheta%201.png"]}
 ];
 
 const grid = document.querySelector("#projects");
