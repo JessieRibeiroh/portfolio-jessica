@@ -131,7 +131,7 @@ function renderCatsWild() {
         <p class="cats-kicker">PROJETOS / 01 · CATS WILD MAGAZINE — EDITORIAL & DIREÇÃO DE ARTE</p>
         <h1>CATS WILD MAGAZINE — ISSUE 01</h1>
         <p class="cats-subtitle">Direção de Arte, Design Editorial & Cultura Urbana</p>
-        <section id="cats-cover" class="cats-cover-art cats-cover-carousel" aria-label="Galeria de imagens da revista Cats Wild"><button class="cats-cover-arrow prev" id="catsCoverPrev" type="button" aria-label="Imagem anterior">‹</button><figure class="cats-cover-slide"><img id="catsCoverImage" src="/portfolio-jessica/assets/cats-wild/Prancheta%201.png" alt="Cats Wild — apresentação da revista" loading="eager"></figure><button class="cats-cover-arrow next" id="catsCoverNext" type="button" aria-label="Próxima imagem">›</button><span class="cats-cover-count" id="catsCoverCount">01 / 06</span></section>
+        <section id="cats-cover" class="cats-cover-art cats-cover-carousel" aria-label="Galeria de imagens da revista Cats Wild"><button class="cats-cover-arrow prev" id="catsCoverPrev" type="button" aria-label="Imagem anterior">‹</button><figure class="cats-cover-slide"><img id="catsCoverImage" src="/portfolio-jessica/assets/cats-wild/Prancheta%201.png" alt="Cats Wild — apresentação da revista" loading="eager"></figure><button class="cats-cover-arrow next" id="catsCoverNext" type="button" aria-label="Próxima imagem">›</button><span class="cats-cover-count" id="catsCoverCount">01 / 09</span></section>
         <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
         <section id="cats-spreads" class="cats-case-section">
           <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 06</span></div>
@@ -198,7 +198,10 @@ function renderCatsWild() {
     {file:"Prancheta%203.png",label:"Mockup · Prancheta 03",alt:"Mockup Cats Wild — Prancheta 3"},
     {file:"Prancheta%204.png",label:"Mockup · Prancheta 04",alt:"Mockup Cats Wild — Prancheta 4"},
     {file:"Prancheta%205.png",label:"Mockup · Prancheta 05",alt:"Mockup Cats Wild — Prancheta 5"},
-    {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"}
+    {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"},
+    {file:"5e4c6979-cf1c-472f-86fc-cfcdfbcc63bc.png",label:"Mockup · Revista aberta com adesivos",alt:"Cats Wild — revista aberta com página destacável de adesivos"},
+    {file:"e72dd760-630d-42d2-bae5-fc4e27b1b962.png",label:"Mockup · Capas no bowl",alt:"Cats Wild — capas da revista sobre a pista de skate"},
+    {file:"f2a4848b-f715-4ef1-9946-951db8060bdc.png",label:"Mockup · Leitura na pista",alt:"Cats Wild — skatista lendo a revista na pista"}
   ];
   // Carrossel do banner principal: usa as mesmas imagens atuais dos mockups.
   let coverPage=0;
@@ -227,7 +230,7 @@ function renderCatsWild() {
   const draw=()=>{
     const item=mockups[page],img=pageRoot.querySelector("#catsMockupImage");
     img.src="/portfolio-jessica/assets/cats-wild/"+item.file;img.alt=item.alt;
-    pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 06";
+    pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / "+String(mockups.length).padStart(2,"0");
     pageRoot.querySelector("#catsMockupCaption").textContent=item.label;
     pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));
   };
@@ -236,8 +239,8 @@ function renderCatsWild() {
     b.type="button";b.textContent=String(i+1).padStart(2,"0");b.title=item.label;
     b.addEventListener("click",()=>{page=i;draw();});pageRoot.querySelector("#catsThumbs").appendChild(b);
   });
-  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+5)%6;draw();});
-  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%6;draw();});
+  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+mockups.length-1)%mockups.length;draw();});
+  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%mockups.length;draw();});
   draw();
 
 }
