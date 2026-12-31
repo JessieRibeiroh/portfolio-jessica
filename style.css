@@ -113,3 +113,65 @@ dialog#modal.fullscreen-project .close{
   dialog#modal.fullscreen-project{width:100vw;height:100vh;height:100dvh;padding:0}
   dialog#modal.fullscreen-project .main-image-wrap{height:100%;max-height:none}
 }
+
+/* Correção: ocupar a viewport inteira no projeto marcado como fullscreen */
+dialog#modal.fullscreen-project{
+  position:fixed !important;
+  inset:0 !important;
+  margin:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  height:100dvh !important;
+  max-width:none !important;
+  max-height:none !important;
+  padding:0 !important;
+  overflow:hidden !important;
+}
+dialog#modal.fullscreen-project #modal-content{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  clear:none;
+}
+dialog#modal.fullscreen-project .project-view{
+  display:block !important;
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  padding:0 !important;
+  margin:0 !important;
+}
+dialog#modal.fullscreen-project .project-gallery{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:block !important;
+}
+dialog#modal.fullscreen-project .main-image-wrap{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100% !important;
+  max-height:none !important;
+  aspect-ratio:auto !important;
+  border-radius:0;
+  background:#111113;
+}
+dialog#modal.fullscreen-project .main-project-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+dialog#modal.fullscreen-project .project-info,
+dialog#modal.fullscreen-project .thumb-strip{display:none !important}
+dialog#modal.fullscreen-project .close{
+  position:fixed !important;
+  top:18px !important;
+  right:20px !important;
+  z-index:30;
+  margin:0 !important;
+}
