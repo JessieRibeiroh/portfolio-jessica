@@ -273,3 +273,8 @@ dialog#modal:has(.cats-case) .close{position:sticky;top:14px;float:right;margin:
  .cats-flat-grid{gap:10px}.cats-flat{height:120px}.cats-phone-grid{gap:8px}.cats-phone-screen{border-width:3px;border-radius:13px;padding:5px}
  .cats-section-heading h2{font-size:10px}.cats-case-footer{font-size:7px}
 }
+
+/* Deixa o projeto Cats Wild claramente identificado na grade */
+#projects .card:first-child .overlay{opacity:1;background:linear-gradient(transparent 35%,#000d)}
+#projects .card:first-child img{opacity:.72}
+#projects .card:first-child:hover img{opacity:.45}
