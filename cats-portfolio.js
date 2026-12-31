@@ -204,9 +204,6 @@ function renderCatsWild() {
     {file:"Prancheta%204.png",label:"Mockup · Prancheta 04",alt:"Mockup Cats Wild — Prancheta 4"},
     {file:"Prancheta%205.png",label:"Mockup · Prancheta 05",alt:"Mockup Cats Wild — Prancheta 5"},
     {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"},
-    {file:"5e4c6979-cf1c-472f-86fc-cfcdfbcc63bc.png",label:"Mockup · Revista aberta com adesivos",alt:"Cats Wild — revista aberta com página destacável de adesivos"},
-    {file:"e72dd760-630d-42d2-bae5-fc4e27b1b962.png",label:"Mockup · Capas no bowl",alt:"Cats Wild — capas da revista sobre a pista de skate"},
-    {file:"f2a4848b-f715-4ef1-9946-951db8060bdc.png",label:"Mockup · Leitura na pista",alt:"Cats Wild — skatista lendo a revista na pista"}
   ];
   // Carrossel do banner principal: usa as mesmas imagens atuais dos mockups.
   let coverPage=0;
