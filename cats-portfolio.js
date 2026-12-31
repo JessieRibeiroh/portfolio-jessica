@@ -114,7 +114,7 @@ function renderCatsWild() {
   const brand = header.querySelector(".brand");
   const nav = header.querySelector("nav");
   if (!window.catsOriginalHeader) window.catsOriginalHeader = { brand: brand.textContent, href: brand.getAttribute("href"), nav: nav.innerHTML };
-  brand.textContent = "CATS WILD";
+  brand.innerHTML = '<img class="cats-brand-logo" src="/portfolio-jessica/assets/cats-wild/cats-wild-logo.png" alt="CATS WILD">';
   brand.setAttribute("href", "#cats-page");
   nav.innerHTML = '<a href="#" id="catsHeaderBack">← Portfólio</a><a href="#cats-spreads">Revista</a><a href="#cats-flats">Artes</a><a href="#cats-digital">Digital</a>';
   const pageRoot = document.createElement("main");
