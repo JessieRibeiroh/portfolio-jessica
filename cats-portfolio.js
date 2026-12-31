@@ -131,7 +131,7 @@ function renderCatsWild() {
         <p class="cats-kicker">PROJETOS / 01 · CATS WILD MAGAZINE — EDITORIAL & DIREÇÃO DE ARTE</p>
         <h1>CATS WILD MAGAZINE — ISSUE 01</h1>
         <p class="cats-subtitle">Direção de Arte, Design Editorial & Cultura Urbana</p>
-        <section id="cats-cover" class="cats-cover-art" aria-label="Apresentação da capa Cats Wild"><div class="cats-cover-lines"></div><div class="cats-cover-skater">CULTURA<br>URBANA<br><span>INDEPENDENTE</span></div><strong>CATS<br>WILD</strong><small>ISSUE 01 · SKATE / ART / CULTURE</small></section>
+        <section id="cats-cover" class="cats-cover-art cats-cover-carousel" aria-label="Galeria de imagens da revista Cats Wild"><button class="cats-cover-arrow prev" id="catsCoverPrev" type="button" aria-label="Imagem anterior">‹</button><figure class="cats-cover-slide"><img id="catsCoverImage" src="/portfolio-jessica/assets/cats-wild/Prancheta%201.png" alt="Cats Wild — apresentação da revista" loading="eager"></figure><button class="cats-cover-arrow next" id="catsCoverNext" type="button" aria-label="Próxima imagem">›</button><span class="cats-cover-count" id="catsCoverCount">01 / 06</span></section>
         <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
         <section id="cats-spreads" class="cats-case-section">
           <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 06</span></div>
@@ -199,6 +199,29 @@ function renderCatsWild() {
     {file:"Prancheta%205.png",label:"Mockup · Prancheta 05",alt:"Mockup Cats Wild — Prancheta 5"},
     {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"}
   ];
+  // Carrossel do banner principal: usa as mesmas imagens atuais dos mockups.
+  let coverPage=0;
+  let coverTimer=null;
+  const coverImage=pageRoot.querySelector("#catsCoverImage");
+  const drawCover=()=>{
+    const item=mockups[coverPage];
+    coverImage.src="/portfolio-jessica/assets/cats-wild/"+item.file;
+    coverImage.alt=item.alt;
+    pageRoot.querySelector("#catsCoverCount").textContent=String(coverPage+1).padStart(2,"0")+" / "+String(mockups.length).padStart(2,"0");
+  };
+  const stopCoverAuto=()=>{if(coverTimer){clearInterval(coverTimer);coverTimer=null;}};
+  const startCoverAuto=()=>{stopCoverAuto();coverTimer=setInterval(()=>{coverPage=(coverPage+1)%mockups.length;drawCover();},5000);};
+  const moveCover=direction=>{coverPage=(coverPage+direction+mockups.length)%mockups.length;drawCover();startCoverAuto();};
+  pageRoot.querySelector("#catsCoverPrev").addEventListener("click",()=>moveCover(-1));
+  pageRoot.querySelector("#catsCoverNext").addEventListener("click",()=>moveCover(1));
+  const coverStage=pageRoot.querySelector(".cats-cover-carousel");
+  coverStage.addEventListener("mouseenter",stopCoverAuto);
+  coverStage.addEventListener("mouseleave",startCoverAuto);
+  coverStage.addEventListener("focusin",stopCoverAuto);
+  coverStage.addEventListener("focusout",startCoverAuto);
+  drawCover();
+  startCoverAuto();
+
   let page=0;
   const draw=()=>{
     const item=mockups[page],img=pageRoot.querySelector("#catsMockupImage");
