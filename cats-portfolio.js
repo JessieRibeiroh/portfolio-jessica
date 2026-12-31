@@ -155,6 +155,7 @@ function renderCatsWild() {
       </main><footer class="cats-case-footer"><span>© JÉSSICA RIBEIRO · 2026</span><a href="#" id="catsFooterBack">← VOLTAR AO PORTFÓLIO</a></footer>
     </article>`;
   const back=()=>{
+    stopCoverAuto();
     pageRoot.remove();
     document.body.classList.remove("cats-active");
     document.querySelector("#inicio").style.display = "";
