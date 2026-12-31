@@ -101,6 +101,45 @@ function changeImage(direction) {
   renderProject();
 }
 
+
+function renderCatsWild() {
+  content.innerHTML = `
+    <article class="cats-case">
+      <header class="cats-case-header">
+        <a class="cats-back" href="#" id="catsBack">← Voltar ao portfólio</a>
+        <span>JÉSSICA RIBEIRO — DESIGN & FOTOGRAFIA</span>
+        <nav><a href="#cats-cover">Projeto</a><a href="#cats-spreads">Revista</a><a href="#cats-digital">Digital</a></nav>
+      </header>
+      <main class="cats-case-main">
+        <p class="cats-kicker">PROJETOS / 01 · CATS WILD MAGAZINE — EDITORIAL & DIREÇÃO DE ARTE</p>
+        <h1>CATS WILD MAGAZINE — ISSUE 01</h1>
+        <p class="cats-subtitle">Direção de Arte, Design Editorial & Cultura Urbana</p>
+        <section id="cats-cover" class="cats-cover-art" aria-label="Apresentação da capa Cats Wild"><div class="cats-cover-lines"></div><div class="cats-cover-skater">CULTURA<br>URBANA<br><span>INDEPENDENTE</span></div><strong>CATS<br>WILD</strong><small>ISSUE 01 · SKATE / ART / CULTURE</small></section>
+        <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
+        <section id="cats-spreads" class="cats-case-section">
+          <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 07</span></div>
+          <div class="cats-book-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Página anterior">‹</button><div class="cats-open-book"><div class="cats-book-page cats-page-left"><span class="cats-page-label">CATS WILD · FEATURE</span><div class="cats-art-circle">CW</div><h3 id="catsLeftTitle">MANIFESTO<br>URBANO</h3><p>Skate, atitude e liberdade visual. Uma publicação independente que celebra quem transforma a rua em linguagem.</p><small>02 — 03</small></div><div class="cats-book-page cats-page-right"><div class="cats-photo-placeholder"><span>SKATE<br>IN<br>MOTION</span></div><h3 id="catsRightTitle">STREET<br>STORIES</h3><small>04 — 05</small></div></div><button class="cats-page-arrow" id="catsNext" aria-label="Próxima página">›</button></div>
+          <div class="cats-slider-controls"><span id="catsCounter">01 / 07</span><div id="catsThumbs" class="cats-thumbs"></div></div>
+        </section>
+        <section class="cats-case-section"><div class="cats-section-heading"><div><h2>02 / DIAGRAMAÇÃO & ARTES ORIGINAIS (FLAT)</h2><p>Composição, ritmo editorial e direção de arte das páginas.</p></div></div>
+          <div class="cats-flat-grid"><figure><div class="cats-flat cats-flat-one"><b>STREET<br>PORTRAITS</b><span>02 / 03</span></div><figcaption>Págs. 02–03 · Perfil e cultura skate</figcaption></figure><figure><div class="cats-flat cats-flat-two"><b>CLASSIC<br>SHOES</b><span>04 / 05</span></div><figcaption>Anúncio · Linguagem gráfica urbana</figcaption></figure><figure><div class="cats-flat cats-flat-three"><b>RIDE<br>YOUR<br>WAY</b><span>06 / 07</span></div><figcaption>Págs. 06–07 · Histórias de skatistas</figcaption></figure><figure><div class="cats-flat cats-flat-four"><b>WALL<br>RIDE</b><span>08 / 09</span></div><figcaption>Págs. 08–09 · Fotografia e movimento</figcaption></figure></div>
+        </section>
+        <section id="cats-digital" class="cats-case-section"><div class="cats-section-heading"><div><h2>03 / EXTENSÃO DIGITAL — ADAPTAÇÃO PARA INSTAGRAM</h2><p>Desdobramentos da identidade editorial para o ambiente digital.</p></div></div>
+          <div class="cats-phone-grid"><div class="cats-phone"><div class="cats-phone-screen cats-phone-a"><b>CATS<br>WILD</b><span>ISSUE 01</span></div><small>FEED · CAPA</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-b"><b>STREET<br>PORTRAITS</b></div><small>STORY · PERFIL</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-c"><b>SKATE<br>IS CULTURE</b></div><small>STORY · EDITORIAL</small></div><div class="cats-phone"><div class="cats-phone-screen cats-phone-d"><b>CLASSIC<br>SHOES</b></div><small>FEED · CAMPANHA</small></div></div>
+        </section>
+      </main><footer class="cats-case-footer"><span>© JÉSSICA RIBEIRO · 2026</span><a href="#" id="catsFooterBack">← VOLTAR AO PORTFÓLIO</a></footer>
+    </article>`;
+  const back=()=>modal.close();
+  content.querySelector("#catsBack").addEventListener("click",e=>{e.preventDefault();back();});
+  content.querySelector("#catsFooterBack").addEventListener("click",e=>{e.preventDefault();back();});
+  const names=[["MANIFESTO URBANO","STREET STORIES"],["SKATE PORTRAITS","CITY LINES"],["CLASSIC SHOES","THE CULTURE"],["RIDE YOUR WAY","WALL RIDE"],["BEYOND THE SPOT","URBAN VOICES"],["RAW ENERGY","NEW GENERATION"],["CATS WILD","THE END?"]];
+  let page=0;
+  const draw=()=>{content.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 07";content.querySelector("#catsLeftTitle").innerHTML=names[page][0].replace(" ","<br>");content.querySelector("#catsRightTitle").innerHTML=names[page][1].replace(" ","<br>");content.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));};
+  names.forEach((_,i)=>{const b=document.createElement("button");b.className="cats-thumb"+(i===0?" active":"");b.type="button";b.textContent=String(i+1).padStart(2,"0");b.setAttribute("aria-label","Ver conjunto "+(i+1));b.addEventListener("click",()=>{page=i;draw();});content.querySelector("#catsThumbs").appendChild(b);});
+  content.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+6)%7;draw();});
+  content.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%7;draw();});
+}
+
 document.querySelector(".close").addEventListener("click", () => modal.close());
 modal.addEventListener("click", event => { if (event.target === modal) modal.close(); });
 document.querySelector(".menu").addEventListener("click", () => document.querySelector(".header nav").classList.toggle("open"));
