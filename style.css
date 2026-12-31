@@ -470,3 +470,29 @@ body.cats-active .cats-cover-arrow:focus-visible{outline:2px solid #fff;outline-
 body.cats-active .cats-cover-count{position:absolute;right:18px;bottom:14px;padding:6px 10px;background:#171717b8;color:#fff;border-radius:20px;font-size:10px;letter-spacing:.12em}
 @media(max-width:720px){body.cats-active .cats-cover-carousel{grid-template-columns:38px minmax(0,1fr) 38px;gap:6px;height:clamp(230px,58vw,350px);padding:0 8px}body.cats-active .cats-cover-arrow{width:36px;height:36px;min-width:36px;font-size:25px}body.cats-active .cats-cover-count{right:10px;bottom:9px}}
 @media(prefers-reduced-motion:reduce){body.cats-active .cats-cover-slide img,body.cats-active .cats-cover-arrow{transition:none}}
+
+
+/* Ajustes do banner Cats Wild: remover grafismo antigo e preencher a área sem faixa clara. */
+body.cats-active .cats-cover-carousel{
+  position:relative;
+  background:#171717 !important;
+  padding:0 !important;
+  overflow:hidden;
+}
+body.cats-active .cats-cover-carousel::before,
+body.cats-active .cats-cover-carousel::after{
+  content:none !important;
+  display:none !important;
+}
+body.cats-active .cats-cover-slide{
+  background:#171717 !important;
+  padding:0 !important;
+  border:0 !important;
+}
+body.cats-active .cats-cover-slide img{
+  width:100% !important;
+  height:100% !important;
+  object-fit:cover !important;
+  object-position:center !important;
+  background:#171717 !important;
+}
