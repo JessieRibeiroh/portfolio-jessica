@@ -175,3 +175,26 @@ dialog#modal.fullscreen-project .close{
   z-index:30;
   margin:0 !important;
 }
+
+/* Leitor PDF em tela inteira para o projeto da revista */
+dialog#modal.fullscreen-project #modal-content{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  clear:none;
+}
+dialog#modal.fullscreen-project .pdf-project-view{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:#111113;
+}
+dialog#modal.fullscreen-project .pdf-project-view iframe{
+  display:block;
+  width:100%;
+  height:100%;
+  border:0;
+  background:#111113;
+}
