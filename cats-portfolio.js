@@ -135,8 +135,8 @@ function renderCatsWild() {
         <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
         <section id="cats-spreads" class="cats-case-section">
           <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 07</span></div>
-          <div class="cats-book-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Página anterior">‹</button><div class="cats-open-book"><div class="cats-book-page cats-page-left"><span class="cats-page-label">CATS WILD · FEATURE</span><div class="cats-art-circle">CW</div><h3 id="catsLeftTitle">MANIFESTO<br>URBANO</h3><p>Skate, atitude e liberdade visual. Uma publicação independente que celebra quem transforma a rua em linguagem.</p><small>02 — 03</small></div><div class="cats-book-page cats-page-right"><div class="cats-photo-placeholder"><span>SKATE<br>IN<br>MOTION</span></div><h3 id="catsRightTitle">STREET<br>STORIES</h3><small>04 — 05</small></div></div><button class="cats-page-arrow" id="catsNext" aria-label="Próxima página">›</button></div>
-          <div class="cats-slider-controls"><span id="catsCounter">01 / 07</span><div id="catsThumbs" class="cats-thumbs"></div></div>
+          <div class="cats-gallery-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Mockup anterior">‹</button><figure class="cats-mockup-frame"><img id="catsMockupImage" src="assets/cats-wild/vans-tatiana.webp" alt="Mockup aberto da revista Cats Wild — Vans e Tatiana Ribeiro" loading="eager"></figure><button class="cats-page-arrow" id="catsNext" aria-label="Próximo mockup">›</button></div>
+          <div class="cats-slider-controls"><span id="catsCounter">01 / 04</span><div id="catsThumbs" class="cats-thumbs"></div></div><p id="catsMockupCaption" class="cats-mockup-caption">Vans · Tatiana Ribeiro</p>
         </section>
         <section id="cats-flats" class="cats-case-section"><div class="cats-section-heading"><div><h2>02 / DIAGRAMAÇÃO & ARTES ORIGINAIS (FLAT)</h2><p>Composição, ritmo editorial e direção de arte das páginas.</p></div></div>
           <div class="cats-flat-grid"><figure><div class="cats-flat cats-flat-one"><b>STREET<br>PORTRAITS</b><span>02 / 03</span></div><figcaption>Págs. 02–03 · Perfil e cultura skate</figcaption></figure><figure><div class="cats-flat cats-flat-two"><b>CLASSIC<br>SHOES</b><span>04 / 05</span></div><figcaption>Anúncio · Linguagem gráfica urbana</figcaption></figure><figure><div class="cats-flat cats-flat-three"><b>RIDE<br>YOUR<br>WAY</b><span>06 / 07</span></div><figcaption>Págs. 06–07 · Histórias de skatistas</figcaption></figure><figure><div class="cats-flat cats-flat-four"><b>WALL<br>RIDE</b><span>08 / 09</span></div><figcaption>Págs. 08–09 · Fotografia e movimento</figcaption></figure></div>
@@ -159,12 +159,33 @@ function renderCatsWild() {
   pageRoot.querySelector("#catsBack").addEventListener("click",e=>{e.preventDefault();back();});
   pageRoot.querySelector("#catsFooterBack").addEventListener("click",e=>{e.preventDefault();back();});
   nav.querySelector("#catsHeaderBack").addEventListener("click",e=>{e.preventDefault();back();});
-  const names=[["MANIFESTO URBANO","STREET STORIES"],["SKATE PORTRAITS","CITY LINES"],["CLASSIC SHOES","THE CULTURE"],["RIDE YOUR WAY","WALL RIDE"],["BEYOND THE SPOT","URBAN VOICES"],["RAW ENERGY","NEW GENERATION"],["CATS WILD","THE END?"]];
+  const mockups=[
+    {file:"vans-tatiana.webp",label:"Vans · Tatiana Ribeiro",alt:"Mockup aberto da Cats Wild com editorial Vans e skatista Tatiana Ribeiro"},
+    {file:"volcom-eyewear.webp",label:"Volcom · Eyewear",alt:"Mockup aberto da Cats Wild com editorial Volcom Eyewear"},
+    {file:"manoela-viana.webp",label:"Manoela Viana · Perfil",alt:"Mockup aberto da Cats Wild com perfil da skatista Manoela Viana"},
+    {file:"mikaela-silva.webp",label:"Mikaela Silva · Depois dos 30",alt:"Mockup aberto da Cats Wild com matéria de Mikaela Silva"}
+  ];
   let page=0;
-  const draw=()=>{pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 07";pageRoot.querySelector("#catsLeftTitle").innerHTML=names[page][0].replace(" ","<br>");pageRoot.querySelector("#catsRightTitle").innerHTML=names[page][1].replace(" ","<br>");pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));};
-  names.forEach((_,i)=>{const b=document.createElement("button");b.className="cats-thumb"+(i===0?" active":"");b.type="button";b.textContent=String(i+1).padStart(2,"0");b.setAttribute("aria-label","Ver conjunto "+(i+1));b.addEventListener("click",()=>{page=i;draw();});pageRoot.querySelector("#catsThumbs").appendChild(b);});
-  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+6)%7;draw();});
-  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%7;draw();});
+  const draw=()=>{
+    const item=mockups[page];
+    const img=pageRoot.querySelector("#catsMockupImage");
+    img.src="assets/cats-wild/"+item.file;
+    img.alt=item.alt;
+    pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / "+String(mockups.length).padStart(2,"0");
+    pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>{b.classList.toggle("active",i===page);b.setAttribute("aria-current",i===page?"true":"false");});
+    pageRoot.querySelector("#catsMockupCaption").textContent=item.label;
+  };
+  mockups.forEach((item,i)=>{
+    const b=document.createElement("button");
+    b.className="cats-thumb"+(i===0?" active":"");
+    b.type="button";b.textContent=String(i+1).padStart(2,"0");
+    b.title=item.label;b.setAttribute("aria-label","Ver mockup: "+item.label);
+    b.addEventListener("click",()=>{page=i;draw();});
+    pageRoot.querySelector("#catsThumbs").appendChild(b);
+  });
+  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+mockups.length-1)%mockups.length;draw();});
+  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%mockups.length;draw();});
+  draw();
 }
 
 document.querySelector(".close").addEventListener("click", () => modal.close());
