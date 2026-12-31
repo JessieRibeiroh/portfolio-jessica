@@ -3,6 +3,7 @@ const projects = [
   {
     title:"EDITORIAL",
     displayTitle:"CATS WILD",
+    arrowsOnly:true,
     category:"Design editorial · Revista de skate",
     year:"2026",
     description:"Projeto editorial autoral de skate, com direção de arte, fotografia, colagem e linguagem visual underground. Navegue pelas nove páginas na ordem da publicação.",
@@ -48,6 +49,7 @@ function openProject(project) {
   activeProject = project;
   activeImageIndex = 0;
   modal.classList.toggle("fullscreen-project", Boolean(project.fullscreen));
+  modal.classList.toggle("arrows-only", Boolean(project.arrowsOnly));
   renderProject();
   modal.showModal();
 }
