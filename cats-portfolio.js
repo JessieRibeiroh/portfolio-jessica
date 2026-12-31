@@ -192,24 +192,35 @@ function renderCatsWild() {
   document.addEventListener("keydown",function catsLightboxEscape(e){
     if(e.key==="Escape"&&lightbox.classList.contains("is-open"))closeLightbox();
   });
-  const mockups=[
+  const bannerImages=[
     {file:"5e4c6979-cf1c-472f-86fc-cfcdfbcc63bc.png",label:"Fotografia · Revista aberta com adesivos",alt:"Fotografia da revista Cats Wild aberta, com página de adesivos"},
     {file:"e72dd760-630d-42d2-bae5-fc4e27b1b962.png",label:"Fotografia · Capas no bowl",alt:"Fotografia das capas da revista Cats Wild sobre a pista de skate"},
     {file:"f2a4848b-f715-4ef1-9946-951db8060bdc.png",label:"Fotografia · Leitura na pista",alt:"Fotografia de uma skatista lendo a revista Cats Wild na pista"}
+  ];
+  const mockups=[
+    {file:"Prancheta%201.png",label:"Mockup · Prancheta 01",alt:"Mockup Cats Wild — Prancheta 1"},
+    {file:"Prancheta%202.png",label:"Mockup · Prancheta 02",alt:"Mockup Cats Wild — Prancheta 2"},
+    {file:"Prancheta%203.png",label:"Mockup · Prancheta 03",alt:"Mockup Cats Wild — Prancheta 3"},
+    {file:"Prancheta%204.png",label:"Mockup · Prancheta 04",alt:"Mockup Cats Wild — Prancheta 4"},
+    {file:"Prancheta%205.png",label:"Mockup · Prancheta 05",alt:"Mockup Cats Wild — Prancheta 5"},
+    {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"},
+    {file:"5e4c6979-cf1c-472f-86fc-cfcdfbcc63bc.png",label:"Mockup · Revista aberta com adesivos",alt:"Cats Wild — revista aberta com página destacável de adesivos"},
+    {file:"e72dd760-630d-42d2-bae5-fc4e27b1b962.png",label:"Mockup · Capas no bowl",alt:"Cats Wild — capas da revista sobre a pista de skate"},
+    {file:"f2a4848b-f715-4ef1-9946-951db8060bdc.png",label:"Mockup · Leitura na pista",alt:"Cats Wild — skatista lendo a revista na pista"}
   ];
   // Carrossel do banner principal: usa as mesmas imagens atuais dos mockups.
   let coverPage=0;
   let coverTimer=null;
   const coverImage=pageRoot.querySelector("#catsCoverImage");
   const drawCover=()=>{
-    const item=mockups[coverPage];
+    const item=bannerImages[coverPage];
     coverImage.src="/portfolio-jessica/assets/cats-wild/"+item.file;
     coverImage.alt=item.alt;
-    pageRoot.querySelector("#catsCoverCount").textContent=String(coverPage+1).padStart(2,"0")+" / "+String(mockups.length).padStart(2,"0");
+    pageRoot.querySelector("#catsCoverCount").textContent=String(coverPage+1).padStart(2,"0")+" / "+String(bannerImages.length).padStart(2,"0");
   };
   const stopCoverAuto=()=>{if(coverTimer){clearInterval(coverTimer);coverTimer=null;}};
-  const startCoverAuto=()=>{stopCoverAuto();coverTimer=setInterval(()=>{coverPage=(coverPage+1)%mockups.length;drawCover();},5000);};
-  const moveCover=direction=>{coverPage=(coverPage+direction+mockups.length)%mockups.length;drawCover();startCoverAuto();};
+  const startCoverAuto=()=>{stopCoverAuto();coverTimer=setInterval(()=>{coverPage=(coverPage+1)%bannerImages.length;drawCover();},5000);};
+  const moveCover=direction=>{coverPage=(coverPage+direction+bannerImages.length)%bannerImages.length;drawCover();startCoverAuto();};
   pageRoot.querySelector("#catsCoverPrev").addEventListener("click",()=>moveCover(-1));
   pageRoot.querySelector("#catsCoverNext").addEventListener("click",()=>moveCover(1));
   const coverStage=pageRoot.querySelector(".cats-cover-carousel");
