@@ -6,7 +6,26 @@ const projects = [
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
   {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]},
-  {title:"Novo projeto",category:"Design",year:"2026",description:"Projeto visual adicionado ao portfólio.",tools:"Design digital",image:"projeto-01.svg",gallery:["projeto-01.svg"],fullscreen:true,pdf:"CATS_WILD_revista_completa.pdf"}
+  {
+    title:"CATS WILD",
+    category:"Design editorial · Revista de skate",
+    year:"2026",
+    description:"Projeto editorial autoral de skate, com direção de arte, fotografia, colagem e linguagem visual underground. Navegue pelas nove páginas na ordem da publicação.",
+    tools:"InDesign, Photoshop",
+    image:"cats-wild-01.webp",
+    gallery:[
+      "cats-wild-01.webp",
+      "cats-wild-02.webp",
+      "cats-wild-03.webp",
+      "cats-wild-04.webp",
+      "cats-wild-05.webp",
+      "cats-wild-06.webp",
+      "cats-wild-07.webp",
+      "cats-wild-08.webp",
+      "cats-wild-09.webp"
+    ],
+    fullscreen:true
+  }
 ];
 
 const grid = document.querySelector("#projects");
