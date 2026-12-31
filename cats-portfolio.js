@@ -134,8 +134,8 @@ function renderCatsWild() {
         <section id="cats-cover" class="cats-cover-art" aria-label="Apresentação da capa Cats Wild"><div class="cats-cover-lines"></div><div class="cats-cover-skater">CULTURA<br>URBANA<br><span>INDEPENDENTE</span></div><strong>CATS<br>WILD</strong><small>ISSUE 01 · SKATE / ART / CULTURE</small></section>
         <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
         <section id="cats-spreads" class="cats-case-section">
-          <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 04</span></div>
-          <div class="cats-gallery-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Mockup anterior">‹</button><figure class="cats-mockup-frame"><img id="catsMockupImage" src="/portfolio-jessica/assets/cats-wild/vans-tatiana.webp" alt="Cats Wild — Vans e Tatiana Ribeiro" loading="eager"></figure><button class="cats-page-arrow" id="catsNext" aria-label="Próximo mockup">›</button></div><div class="cats-slider-controls"><span id="catsCounter">01 / 04</span><div id="catsThumbs" class="cats-thumbs"></div></div><p id="catsMockupCaption" class="cats-mockup-caption">Vans · Tatiana Ribeiro</p>
+          <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 06</span></div>
+          <div class="cats-gallery-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Mockup anterior">‹</button><figure class="cats-mockup-frame"><img id="catsMockupImage" src="/portfolio-jessica/assets/cats-wild/Prancheta%201.png" alt="Cats Wild — Vans e Tatiana Ribeiro" loading="eager"></figure><button class="cats-page-arrow" id="catsNext" aria-label="Próximo mockup">›</button></div><div class="cats-slider-controls"><span id="catsCounter">01 / 06</span><div id="catsThumbs" class="cats-thumbs"></div></div><p id="catsMockupCaption" class="cats-mockup-caption">Vans · Tatiana Ribeiro</p>
         </section>
         <section id="cats-flats" class="cats-case-section"><div class="cats-section-heading"><div><h2>02 / DIAGRAMAÇÃO & ARTES ORIGINAIS (FLAT)</h2><p>Composição, ritmo editorial e direção de arte das páginas.</p></div></div>
           <div class="cats-flat-grid">
@@ -192,16 +192,18 @@ function renderCatsWild() {
     if(e.key==="Escape"&&lightbox.classList.contains("is-open"))closeLightbox();
   });
   const mockups=[
-    {file:"vans-tatiana.webp",label:"Vans · Tatiana Ribeiro",alt:"Mockup aberto da revista Cats Wild — Vans e Tatiana Ribeiro"},
-    {file:"volcom-eyewear.webp",label:"Volcom · Eyewear",alt:"Mockup aberto da revista Cats Wild — Volcom Eyewear"},
-    {file:"manoela-viana.webp",label:"Manoela Viana · Perfil",alt:"Mockup aberto da revista Cats Wild — Manoela Viana"},
-    {file:"mikaela-silva.webp",label:"Mikaela Silva · Depois dos 30",alt:"Mockup aberto da revista Cats Wild — Mikaela Silva"}
+    {file:"Prancheta%201.png",label:"Mockup · Prancheta 01",alt:"Mockup Cats Wild — Prancheta 1"},
+    {file:"Prancheta%202.png",label:"Mockup · Prancheta 02",alt:"Mockup Cats Wild — Prancheta 2"},
+    {file:"Prancheta%203.png",label:"Mockup · Prancheta 03",alt:"Mockup Cats Wild — Prancheta 3"},
+    {file:"Prancheta%204.png",label:"Mockup · Prancheta 04",alt:"Mockup Cats Wild — Prancheta 4"},
+    {file:"Prancheta%205.png",label:"Mockup · Prancheta 05",alt:"Mockup Cats Wild — Prancheta 5"},
+    {file:"Prancheta%206.png",label:"Mockup · Prancheta 06",alt:"Mockup Cats Wild — Prancheta 6"}
   ];
   let page=0;
   const draw=()=>{
     const item=mockups[page],img=pageRoot.querySelector("#catsMockupImage");
     img.src="/portfolio-jessica/assets/cats-wild/"+item.file;img.alt=item.alt;
-    pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 04";
+    pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 06";
     pageRoot.querySelector("#catsMockupCaption").textContent=item.label;
     pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));
   };
@@ -210,8 +212,8 @@ function renderCatsWild() {
     b.type="button";b.textContent=String(i+1).padStart(2,"0");b.title=item.label;
     b.addEventListener("click",()=>{page=i;draw();});pageRoot.querySelector("#catsThumbs").appendChild(b);
   });
-  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+3)%4;draw();});
-  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%4;draw();});
+  pageRoot.querySelector("#catsPrev").addEventListener("click",()=>{page=(page+5)%6;draw();});
+  pageRoot.querySelector("#catsNext").addEventListener("click",()=>{page=(page+1)%6;draw();});
   draw();
 
 }
