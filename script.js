@@ -6,7 +6,7 @@ const projects = [
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
   {title:"Composição artística",category:"Arte digital",year:"2026",description:"Composição visual com atmosfera e tratamento artístico.",tools:"Photoshop",image:"projeto-06.svg",gallery:["projeto-06.svg"]},
-  {title:"Novo projeto",category:"Design",year:"2026",description:"Projeto visual adicionado ao portfólio.",tools:"Design digital",image:"Prancheta%201.png",gallery:["Prancheta%201.png"]}
+  {title:"Novo projeto",category:"Design",year:"2026",description:"Projeto visual adicionado ao portfólio.",tools:"Design digital",image:"Prancheta%201.png",gallery:["Prancheta%201.png"],fullscreen:true}
 ];
 
 const grid = document.querySelector("#projects");
@@ -29,6 +29,7 @@ projects.forEach(project => {
 function openProject(project) {
   activeProject = project;
   activeImageIndex = 0;
+  modal.classList.toggle("fullscreen-project", Boolean(project.fullscreen));
   renderProject();
   modal.showModal();
 }
