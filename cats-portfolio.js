@@ -6,7 +6,7 @@ const projects = [
     year:"2026",
     description:"Cats Wild Magazine — uma publicação autoral sobre skate, cultura urbana e expressão visual.",
     tools:"InDesign, Photoshop",
-    image:"projeto-01.svg",
+    image:"/portfolio-jessica/assets/cats-wild/cats-wild-capa.webp",
     gallery:["projeto-01.svg"],
     caseStudy:true,
   },
