@@ -44,7 +44,9 @@ function openProject(project) {
 }
 
 function renderProject() {
-  if (activeProject.caseStudy) { renderCatsWild(); return; }\n\n  if (activeProject.pdf) {
+  if (activeProject.caseStudy) { renderCatsWild(); return; }
+
+  if (activeProject.pdf) {
     content.innerHTML = `<div class="pdf-project-view">
       <iframe src="${activeProject.pdf}#toolbar=1&navpanes=0&view=FitH"
         title="${activeProject.title}" loading="eager"></iframe>
