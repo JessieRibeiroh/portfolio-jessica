@@ -153,11 +153,10 @@ function renderCatsWild() {
     brand.setAttribute("href", window.catsOriginalHeader.href);
     nav.innerHTML = window.catsOriginalHeader.nav;
     nav.querySelectorAll("a").forEach(link => link.addEventListener("click", () => nav.classList.remove("open")));
-    document.querySelector("#projects").querySelectorAll(".card").forEach((card,i)=>{ card.onclick = () => openProject(projects[i]); });
   };
   pageRoot.querySelector("#catsBack").addEventListener("click",e=>{e.preventDefault();back();});
   pageRoot.querySelector("#catsFooterBack").addEventListener("click",e=>{e.preventDefault();back();});
-  pageRoot.querySelector("#catsHeaderBack").addEventListener("click",e=>{e.preventDefault();back();});
+  nav.querySelector("#catsHeaderBack").addEventListener("click",e=>{e.preventDefault();back();});
   const names=[["MANIFESTO URBANO","STREET STORIES"],["SKATE PORTRAITS","CITY LINES"],["CLASSIC SHOES","THE CULTURE"],["RIDE YOUR WAY","WALL RIDE"],["BEYOND THE SPOT","URBAN VOICES"],["RAW ENERGY","NEW GENERATION"],["CATS WILD","THE END?"]];
   let page=0;
   const draw=()=>{pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 07";pageRoot.querySelector("#catsLeftTitle").innerHTML=names[page][0].replace(" ","<br>");pageRoot.querySelector("#catsRightTitle").innerHTML=names[page][1].replace(" ","<br>");pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));};
