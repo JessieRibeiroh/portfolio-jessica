@@ -146,7 +146,7 @@ function renderCatsWild() {
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/05-volcom-eyewear.webp" alt="Flat 05 — Volcom Eyewear" loading="lazy"><figcaption>05 · Volcom Eyewear</figcaption></figure>
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/06-amanda-vieira-wallride.webp" alt="Flat 06 — Amanda Vieira Wallride" loading="lazy"><figcaption>06 · Amanda Vieira — Wallride</figcaption></figure>
             <figure><img src="/portfolio-jessica/assets/cats-wild/flat/07-hip-hop-rafaela-lizardo.webp" alt="Flat 07 — Hip Hop e Rafaela Lizardo" loading="lazy"><figcaption>07 · Hip Hop — Rafaela Lizardo</figcaption></figure>
-            <figure><img src="/portfolio-jessica/assets/cats-wild/flat/08-cats-wild-abertura.webp" alt="Flat 08 — Abertura Cats Wild" loading="lazy"><figcaption>08 · Cats Wild — Abertura</figcaption></figure>
+            <figure><img src="/portfolio-jessica/assets/cats-wild/flat/08-cats-wild-abertura.webp" alt="Flat 08 — Abertura Cats Wild" loading="lazy"><figcaption>A1 · Capa e contracapa</figcaption></figure>
           </div>
         </section>
         <section id="cats-digital" class="cats-case-section"><div class="cats-section-heading"><div><h2>03 / EXTENSÃO DIGITAL — ADAPTAÇÃO PARA INSTAGRAM</h2><p>Desdobramentos da identidade editorial para o ambiente digital.</p></div></div>
@@ -168,6 +168,29 @@ function renderCatsWild() {
   pageRoot.querySelector("#catsFooterBack").addEventListener("click",e=>{e.preventDefault();back();});
   nav.querySelector("#catsHeaderBack").addEventListener("click",e=>{e.preventDefault();back();});
 
+  // Lightbox para ampliar os flats originais sem recomprimir as imagens.
+  const lightbox=document.createElement("div");
+  lightbox.className="cats-image-lightbox";
+  lightbox.setAttribute("role","dialog");
+  lightbox.setAttribute("aria-modal","true");
+  lightbox.setAttribute("aria-label","Imagem ampliada");
+  lightbox.innerHTML='<button type="button" class="cats-lightbox-close" aria-label="Fechar imagem">×</button><img alt="Imagem ampliada">';
+  pageRoot.appendChild(lightbox);
+  const lightboxImage=lightbox.querySelector("img");
+  const closeLightbox=()=>{lightbox.classList.remove("is-open");lightboxImage.removeAttribute("src");};
+  pageRoot.querySelectorAll(".cats-flat-grid figure>img").forEach(img=>{
+    img.tabIndex=0;
+    img.setAttribute("role","button");
+    img.setAttribute("aria-label","Ampliar: "+img.alt);
+    const open=()=>{lightboxImage.src=img.currentSrc||img.src;lightboxImage.alt=img.alt;lightbox.classList.add("is-open");};
+    img.addEventListener("click",open);
+    img.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();open();}});
+  });
+  lightbox.addEventListener("click",e=>{if(e.target===lightbox)closeLightbox();});
+  lightbox.querySelector(".cats-lightbox-close").addEventListener("click",closeLightbox);
+  document.addEventListener("keydown",function catsLightboxEscape(e){
+    if(e.key==="Escape"&&lightbox.classList.contains("is-open"))closeLightbox();
+  });
   const mockups=[
     {file:"vans-tatiana.webp",label:"Vans · Tatiana Ribeiro",alt:"Mockup aberto da revista Cats Wild — Vans e Tatiana Ribeiro"},
     {file:"volcom-eyewear.webp",label:"Volcom · Eyewear",alt:"Mockup aberto da revista Cats Wild — Volcom Eyewear"},
