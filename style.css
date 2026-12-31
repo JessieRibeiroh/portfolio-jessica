@@ -496,3 +496,45 @@ body.cats-active .cats-cover-slide img{
   object-position:center !important;
   background:#171717 !important;
 }
+
+
+/* Cats Wild — banner com apenas as três fotografias, preenchimento integral */
+body.cats-active .cats-cover-carousel{
+  position:relative;
+  display:block !important;
+  height:clamp(300px,38vw,500px) !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:#171717 !important;
+}
+body.cats-active .cats-cover-slide{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  margin:0 !important;
+  padding:0 !important;
+  overflow:hidden !important;
+  background:#171717 !important;
+}
+body.cats-active .cats-cover-slide img{
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:none !important;
+  object-fit:cover !important;
+  object-position:center center !important;
+  background:transparent !important;
+}
+body.cats-active .cats-cover-arrow{
+  position:absolute !important;
+  top:50% !important;
+  transform:translateY(-50%) !important;
+}
+body.cats-active .cats-cover-arrow.prev{left:18px !important}
+body.cats-active .cats-cover-arrow.next{right:18px !important}
+body.cats-active .cats-cover-arrow:hover{transform:translateY(-50%) scale(1.07) !important}
+@media(max-width:720px){
+  body.cats-active .cats-cover-carousel{height:clamp(230px,58vw,350px) !important}
+  body.cats-active .cats-cover-arrow.prev{left:8px !important}
+  body.cats-active .cats-cover-arrow.next{right:8px !important}
+}
