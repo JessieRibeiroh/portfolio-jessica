@@ -19,7 +19,6 @@ const projects = [
       "cats-wild-08.webp",
       "cats-wild-09.webp"
     ],
-    fullscreen:true
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
