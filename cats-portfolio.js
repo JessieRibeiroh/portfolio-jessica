@@ -135,7 +135,7 @@ function renderCatsWild() {
         <p class="cats-meta">Edição independente · 2026 · Direção de Arte e Diagramação por Jéssica Ribeiro</p>
         <section id="cats-spreads" class="cats-case-section">
           <div class="cats-section-heading"><div><h2>01 / FOLHEIE A REVISTA — MOCKUP INTERATIVO</h2><p>Uma visão das páginas e da narrativa visual da publicação.</p></div><span>01 — 04</span></div>
-          <div class="cats-gallery-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Mockup anterior">‹</button><figure class="cats-mockup-frame"><img id="catsMockupImage" src="assets/cats-wild/vans-tatiana.webp" alt="Cats Wild — Vans e Tatiana Ribeiro" loading="eager"></figure><button class="cats-page-arrow" id="catsNext" aria-label="Próximo mockup">›</button></div><div class="cats-slider-controls"><span id="catsCounter">01 / 04</span><div id="catsThumbs" class="cats-thumbs"></div></div><p id="catsMockupCaption" class="cats-mockup-caption">Vans · Tatiana Ribeiro</p>
+          <div class="cats-gallery-stage"><button class="cats-page-arrow" id="catsPrev" aria-label="Mockup anterior">‹</button><figure class="cats-mockup-frame"><img id="catsMockupImage" src="/portfolio-jessica/assets/cats-wild/vans-tatiana.webp" alt="Cats Wild — Vans e Tatiana Ribeiro" loading="eager"></figure><button class="cats-page-arrow" id="catsNext" aria-label="Próximo mockup">›</button></div><div class="cats-slider-controls"><span id="catsCounter">01 / 04</span><div id="catsThumbs" class="cats-thumbs"></div></div><p id="catsMockupCaption" class="cats-mockup-caption">Vans · Tatiana Ribeiro</p>
         </section>
         <section id="cats-flats" class="cats-case-section"><div class="cats-section-heading"><div><h2>02 / DIAGRAMAÇÃO & ARTES ORIGINAIS (FLAT)</h2><p>Composição, ritmo editorial e direção de arte das páginas.</p></div></div>
           <div class="cats-flat-grid"><figure><div class="cats-flat cats-flat-one"><b>STREET<br>PORTRAITS</b><span>02 / 03</span></div><figcaption>Págs. 02–03 · Perfil e cultura skate</figcaption></figure><figure><div class="cats-flat cats-flat-two"><b>CLASSIC<br>SHOES</b><span>04 / 05</span></div><figcaption>Anúncio · Linguagem gráfica urbana</figcaption></figure><figure><div class="cats-flat cats-flat-three"><b>RIDE<br>YOUR<br>WAY</b><span>06 / 07</span></div><figcaption>Págs. 06–07 · Histórias de skatistas</figcaption></figure><figure><div class="cats-flat cats-flat-four"><b>WALL<br>RIDE</b><span>08 / 09</span></div><figcaption>Págs. 08–09 · Fotografia e movimento</figcaption></figure></div>
@@ -168,7 +168,7 @@ function renderCatsWild() {
   let page=0;
   const draw=()=>{
     const item=mockups[page],img=pageRoot.querySelector("#catsMockupImage");
-    img.src="assets/cats-wild/"+item.file;img.alt=item.alt;
+    img.src="/portfolio-jessica/assets/cats-wild/"+item.file;img.alt=item.alt;
     pageRoot.querySelector("#catsCounter").textContent=String(page+1).padStart(2,"0")+" / 04";
     pageRoot.querySelector("#catsMockupCaption").textContent=item.label;
     pageRoot.querySelectorAll(".cats-thumb").forEach((b,i)=>b.classList.toggle("active",i===page));
