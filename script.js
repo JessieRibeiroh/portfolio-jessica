@@ -1,7 +1,8 @@
 // Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
 const projects = [
   {
-    title:"CATS WILD",
+    title:"EDITORIAL",
+    displayTitle:"CATS WILD",
     category:"Design editorial · Revista de skate",
     year:"2026",
     description:"Projeto editorial autoral de skate, com direção de arte, fotografia, colagem e linguagem visual underground. Navegue pelas nove páginas na ordem da publicação.",
@@ -68,7 +69,7 @@ function renderProject() {
     <div class="project-view">
       <div class="project-gallery">
         <div class="main-image-wrap">
-          <img class="main-project-image" src="${current}" alt="${activeProject.title} — imagem ${activeImageIndex + 1}">
+          <img class="main-project-image" src="${current}" alt="${activeProject.displayTitle || activeProject.title} — imagem ${activeImageIndex + 1}">
           ${images.length > 1 ? `
             <button class="gallery-arrow prev" aria-label="Imagem anterior">‹</button>
             <button class="gallery-arrow next" aria-label="Próxima imagem">›</button>
@@ -83,7 +84,7 @@ function renderProject() {
       </div>
       <aside class="project-info">
         <small class="project-kicker">${activeProject.category} · ${activeProject.year}</small>
-        <h2>${activeProject.title}</h2>
+        <h2>${activeProject.displayTitle || activeProject.title}</h2>
         <p>${activeProject.description}</p>
         <div class="project-meta">
           <div><b>Categoria</b><span>${activeProject.category}</span></div>
