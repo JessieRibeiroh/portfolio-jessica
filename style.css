@@ -435,3 +435,9 @@ body.cats-active>.header nav a:hover,
 body.cats-active>.header nav a:focus-visible{color:#AD58E8!important;text-shadow:0 0 12px #AD58E866!important}
 body.cats-active>.header .brand{display:flex;align-items:center}
 body.cats-active>.header .cats-brand-logo{display:block;width:clamp(112px,12vw,164px);height:auto;max-height:42px;object-fit:contain}
+
+/* Navegação superior da página Cats Wild — cinza do portfólio original */
+body.cats-active header.header nav a,
+body.cats-active header.header nav a:visited{color:#c5c0c9!important;text-shadow:none!important}
+body.cats-active header.header nav a:hover,
+body.cats-active header.header nav a:focus-visible{color:#AD58E8!important;text-shadow:0 0 12px #AD58E866!important}
