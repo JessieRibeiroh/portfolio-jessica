@@ -1,13 +1,14 @@
 // Cadastro dos projetos: adicione imagens no array "gallery" de cada projeto.
 const projects = [
   {
-    title:"Editorial",
-    category:"Design editorial",
+    title:"Projeto Cats Wild",
+    category:"Revista independente · Design editorial",
     year:"2026",
-    description:"Projeto editorial em desenvolvimento.",
+    description:"Cats Wild Magazine — uma publicação autoral sobre skate, cultura urbana e expressão visual.",
     tools:"InDesign, Photoshop",
     image:"projeto-01.svg",
     gallery:["projeto-01.svg"],
+    caseStudy:true,
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
@@ -43,7 +44,7 @@ function openProject(project) {
 }
 
 function renderProject() {
-  if (activeProject.pdf) {
+  if (activeProject.caseStudy) { renderCatsWild(); return; }\n\n  if (activeProject.pdf) {
     content.innerHTML = `<div class="pdf-project-view">
       <iframe src="${activeProject.pdf}#toolbar=1&navpanes=0&view=FitH"
         title="${activeProject.title}" loading="eager"></iframe>
