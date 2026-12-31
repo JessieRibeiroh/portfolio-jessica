@@ -295,3 +295,13 @@ body:has(#cats-page)>.header nav a:hover{color:#6c4b9e;text-shadow:none}
  body:has(#cats-page)>.header{height:70px;padding:0 5%}
  #cats-page .cats-case-main{padding:30px 16px 42px}
 }
+
+/* Cats Wild: modo página inteira, sem dialog/modal */
+body.cats-active{background:#f5f5f2!important;color:#171717!important;overflow-x:hidden}
+body.cats-active #modal{display:none!important}
+body.cats-active #cats-page{position:relative;z-index:2}
+body.cats-active>.header{position:sticky;top:0;z-index:50;background:#f5f5f2!important;color:#171717!important}
+body.cats-active>.header .brand{color:#171717!important}
+body.cats-active>.header nav a{color:#444!important}
+body.cats-active>.header nav a:hover{color:#6c4b9e!important;text-shadow:none!important}
+body.cats-active .cats-case-header{display:none!important}
