@@ -11,6 +11,13 @@ const projects = [
     caseStudy:true,
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
+  {title:"Trabalhos Rede Vida",category:"Artes religiosas",year:"2026",description:"Seleção de trabalhos de arte religiosa desenvolvidos para a Rede Vida.",tools:"Direção de arte, Photoshop",image:"WhatsApp Image 2026-12-31 at 21.43.08.jpeg",gallery:[
+    "WhatsApp Image 2026-12-31 at 21.43.08.jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.08 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.09 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.10 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg"
+  ]},
   {title:"Inspiração Arcanjos",category:"Artes Religiosas",year:"2026",description:"Série autoral de artes religiosas inspiradas nos arcanjos São Gabriel, São Rafael e São Miguel.",tools:"Direção de arte, Photoshop",image:"/portfolio-jessica/assets/artes-religiosas/arcanjo-01.webp",gallery:[
     "/portfolio-jessica/assets/artes-religiosas/arcanjo-01.webp",
     "/portfolio-jessica/assets/artes-religiosas/arcanjo-02.webp",
