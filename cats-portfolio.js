@@ -16,8 +16,7 @@ const projects = [
     "WhatsApp Image 2026-12-31 at 21.43.08 (2).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.09 (2).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.10 (2).jpeg",
-    "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg",
-    "WhatsApp Image 2026-12-31 at 21.43.11 (1).jpeg"
+    "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg"
   ]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
