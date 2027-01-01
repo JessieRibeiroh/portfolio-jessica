@@ -18,7 +18,7 @@ const projects = [
     "WhatsApp Image 2026-12-31 at 21.43.10 (2).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg"
   ]},
-  {title:"Inspiração Arcanjos",category:"Artes Religiosas",year:"2026",description:"Série autoral de artes religiosas inspiradas nos arcanjos São Gabriel, São Rafael e São Miguel.",tools:"Direção de arte, Photoshop",image:"572b6b1b-f350-4f9d-97f4-7595f08ad97b.jpg",gallery:[
+  {title:"Inspiração Arcanjos",category:"Artes Religiosas",year:"2026",description:"Série autoral de artes religiosas inspiradas nos arcanjos São Gabriel, São Rafael e São Miguel.",tools:"Direção de arte, Photoshop",image:"WhatsApp Image 2026-12-31 at 21.43.11.jpeg",gallery:[
     "572b6b1b-f350-4f9d-97f4-7595f08ad97b.jpg",
     "WhatsApp Image 2026-12-31 at 21.43.09 (4).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.10 (1).jpeg",
