@@ -11,6 +11,14 @@ const projects = [
     caseStudy:true,
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
+  {title:"Trabalhos Rede Vida",category:"Artes religiosas",year:"2026",description:"Seleção de trabalhos de arte religiosa desenvolvidos para a Rede Vida.",tools:"Direção de arte, Photoshop",image:"WhatsApp Image 2026-12-31 at 21.43.08.jpeg",gallery:[
+    "WhatsApp Image 2026-12-31 at 21.43.08.jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.08 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.09 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.10 (2).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.11 (1).jpeg"
+  ]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
   {title:"Projeto autoral",category:"Experimentação",year:"2026",description:"Estudo autoral de imagem, cor e composição visual.",tools:"Photoshop",image:"projeto-05.svg",gallery:["projeto-05.svg"]},
