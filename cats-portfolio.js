@@ -11,7 +11,8 @@ const projects = [
     caseStudy:true,
   },
   {title:"Campanha visual",category:"Arte digital",year:"2026",description:"Peças digitais desenvolvidas para uma campanha, com linguagem visual própria.",tools:"Photoshop, Illustrator",image:"projeto-02.svg",gallery:["projeto-02.svg"]},
-  {title:"Trabalhos Rede Vida",category:"Artes religiosas",year:"2026",description:"Seleção de trabalhos de arte religiosa desenvolvidos para a Rede Vida.",tools:"Direção de arte, Photoshop",image:"WhatsApp Image 2026-12-31 at 21.43.08.jpeg",gallery:[
+  {title:"Trabalhos Rede Vida",category:"Artes Religiosas",year:"2026",description:"Seleção de peças de arte religiosa e comunicação visual desenvolvidas para a Rede Vida, reunindo homenagens, santos e conteúdos de inspiração cristã.",tools:"Direção de arte, Photoshop",image:"WhatsApp Image 2026-12-31 at 21.43.11 CAPA (1).jpeg",gallery:[
+    "WhatsApp Image 2026-12-31 at 21.43.11 CAPA (1).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.08.jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.08 (2).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.09 (2).jpeg",
