@@ -18,11 +18,11 @@ const projects = [
     "WhatsApp Image 2026-12-31 at 21.43.10 (2).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.10 (3).jpeg"
   ]},
-  {title:"Inspiração Arcanjos",category:"Artes Religiosas",year:"2026",description:"Série autoral de artes religiosas inspiradas nos arcanjos São Gabriel, São Rafael e São Miguel.",tools:"Direção de arte, Photoshop",image:"/portfolio-jessica/assets/artes-religiosas/arcanjo-01.webp",gallery:[
-    "/portfolio-jessica/assets/artes-religiosas/arcanjo-01.webp",
-    "/portfolio-jessica/assets/artes-religiosas/arcanjo-02.webp",
-    "/portfolio-jessica/assets/artes-religiosas/arcanjo-03.webp",
-    "/portfolio-jessica/assets/artes-religiosas/arcanjo-04.webp"
+  {title:"Inspiração Arcanjos",category:"Artes Religiosas",year:"2026",description:"Série autoral de artes religiosas inspiradas nos arcanjos São Gabriel, São Rafael e São Miguel.",tools:"Direção de arte, Photoshop",image:"572b6b1b-f350-4f9d-97f4-7595f08ad97b.jpg",gallery:[
+    "572b6b1b-f350-4f9d-97f4-7595f08ad97b.jpg",
+    "WhatsApp Image 2026-12-31 at 21.43.09 (4).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.10 (1).jpeg",
+    "WhatsApp Image 2026-12-31 at 21.43.11.jpeg"
   ]},
   {title:"Flyer digital",category:"Flyer",year:"2026",description:"Criação de flyer com foco em impacto visual, composição e comunicação.",tools:"Photoshop",image:"projeto-03.svg",gallery:["projeto-03.svg"]},
   {title:"Social media",category:"Redes sociais",year:"2026",description:"Sistema de peças para comunicação digital e presença nas redes.",tools:"Photoshop, Illustrator",image:"projeto-04.svg",gallery:["projeto-04.svg"]},
