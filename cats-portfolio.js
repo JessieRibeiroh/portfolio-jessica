@@ -17,7 +17,7 @@ const projects = [
     "WhatsApp Image 2026-12-31 at 21.43.10 (1).jpeg",
     "WhatsApp Image 2026-12-31 at 21.43.11.jpeg"
   ]},
-  {title:"Halloween — Deuses Gregos",category:"Artes temáticas · Halloween",year:"2026",description:"Coleção de artes elaboradas para o Halloween, inspiradas nas deusas da mitologia grega, com atmosferas sombrias e composições digitais autorais.",tools:"Direção de arte, Photoshop",image:"Prancheta 1 copiar.png",gallery:["Prancheta 1 copiar.png","3.png"]},
+  {title:"Halloween — Deuses Gregos",category:"Artes temáticas · Halloween",year:"2026",description:"Coleção de artes elaboradas para o Halloween, inspiradas nas deusas da mitologia grega, com atmosferas sombrias e composições digitais autorais.",tools:"Direção de arte, Photoshop",image:"3.png",gallery:["3.png","Prancheta 1 copiar.png"]},
 ];
 
 const grid = document.querySelector("#projects");
