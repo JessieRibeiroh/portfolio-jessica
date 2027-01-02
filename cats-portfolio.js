@@ -30,7 +30,7 @@ projects.forEach(project => {
   const card = document.createElement("button");
   card.className = "card";
   card.type = "button";
-  card.innerHTML = `<img src="${project.image}" alt="${project.title}" loading="lazy">
+  card.innerHTML = `${project.image ? `<img src="${project.image}" alt="${project.title}" loading="lazy">` : ""}
     <span class="overlay"><small>${project.category} · ${project.year}</small>
     <strong>${project.title}</strong><span>${project.description}</span></span>`;
   card.addEventListener("click", () => openProject(project));
@@ -58,14 +58,14 @@ function renderProject() {
     return;
   }
 
-  const images = activeProject.gallery?.length ? activeProject.gallery : [activeProject.image];
+  const images = activeProject.gallery?.length ? activeProject.gallery : (activeProject.image ? [activeProject.image] : []);
   const current = images[activeImageIndex];
 
   content.innerHTML = `
     <div class="project-view">
       <div class="project-gallery">
         <div class="main-image-wrap">
-          <img class="main-project-image" src="${current}" alt="${activeProject.displayTitle || activeProject.title} — imagem ${activeImageIndex + 1}">
+          ${current ? `<img class="main-project-image" src="${current}" alt="${activeProject.displayTitle || activeProject.title} — imagem ${activeImageIndex + 1}">` : `<div class="project-image-empty">Novas artes em breve.</div>`}
           ${images.length > 1 ? `
             <button class="gallery-arrow prev" aria-label="Imagem anterior">‹</button>
             <button class="gallery-arrow next" aria-label="Próxima imagem">›</button>
